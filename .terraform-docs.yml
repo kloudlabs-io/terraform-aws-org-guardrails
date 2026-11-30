@@ -1,0 +1,17 @@
+# Generates the Requirements, Providers, Resources, Inputs and Outputs
+# sections of README.md. Run `terraform-docs .` (or the pre-commit hook)
+# after changing variables or outputs; CI fails when README.md is stale.
+formatter: markdown table
+
+output:
+  file: README.md
+  mode: inject
+
+sort:
+  enabled: true
+  by: required
+
+settings:
+  anchor: false
+  html: false
+  lockfile: false

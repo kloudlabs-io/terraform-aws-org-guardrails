@@ -1,0 +1,8 @@
+# Local Terraform working directories and state
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+.envrc

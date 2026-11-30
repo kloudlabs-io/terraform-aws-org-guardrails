@@ -1,0 +1,20 @@
+---
+globs:
+  - "**/*.md"
+
+ignores:
+  # Vendored provider docs pulled in by `terraform init`.
+  - "**/.terraform/**"
+
+config:
+  # No line-length limit. Editors soft-wrap; hard-wrapping prose only makes
+  # diffs noisier by reflowing a whole paragraph when one word changes.
+  MD013: false
+
+  # Duplicate headings are fine under different parents (several stacks each
+  # documenting "Usage").
+  MD024:
+    siblings_only: true
+
+  # Inline HTML is occasionally useful inside tables.
+  MD033: false

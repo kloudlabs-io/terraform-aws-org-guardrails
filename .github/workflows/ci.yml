@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The required status check for the main branch ruleset is `ci / checks`.
+  ci:
+    uses: kloudlabs-io/.github/.github/workflows/terraform-module.yml@b15003fc1eacfab4c5573e3a1f250ce9c0a39f2e # v1.0.0
+    permissions:
+      contents: read
+      pull-requests: read

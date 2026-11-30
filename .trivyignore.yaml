@@ -1,0 +1,3 @@
+# Accepted Trivy findings, each with the reason it's accepted. Any other
+# finding fails pre-commit and CI.
+misconfigurations: []

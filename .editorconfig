@@ -1,0 +1,40 @@
+# Editor configuration, see https://editorconfig.org
+root = true
+
+# Defaults for all file types
+[*]
+charset = utf-8
+indent_size = 2
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# JSON data files
+[*.{json,jsonc,json5}]
+# Using defaults
+
+# YAML configuration files
+[*.{yaml,yml}]
+# Using defaults
+
+# Terraform configuration files
+[*.{tf,tfvars}]
+# Using defaults
+
+# HCL configuration files (Terraform, Packer, etc.)
+[*.hcl]
+# Using defaults
+
+# Shell scripts
+[*.sh]
+# Using defaults
+
+# Makefile
+[Makefile]
+indent_style = tab
+
+# Markdown text files
+[*.md]
+indent_size = unset # Do not enforce any specific indent size
+max_line_length = off # Allow long lines in Markdown
+trim_trailing_whitespace = false # Two spaces at EOL to create a line break
