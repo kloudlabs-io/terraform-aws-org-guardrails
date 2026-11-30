@@ -35,6 +35,15 @@ repos:
 
   - repo: local
     hooks:
+      # Unpinned on purpose, like kloudlabs-io/renovate-config's CI: the
+      # hosted Renovate app always runs the latest release, so that's the
+      # version to validate against, and a pinned hook would get an update PR
+      # several times a day. --no-global validates it as repository config.
+      - id: renovate-config-validator
+        name: Validate Renovate config
+        entry: npx --yes --package renovate -- renovate-config-validator --strict --no-global
+        language: system
+        files: ^\.github/renovate\.json5$
       # Scans staged changes, against the gitleaks binary on PATH. The upstream
       # hook lacks pass_filenames: false. color.ui=never matters: with
       # color.ui=always in a global git config, gitleaks can't parse git's
